@@ -10,7 +10,7 @@ def total(order):
 
 
 def subtotal(order):
-    return sum(row['price_cents'] for row in order)
+    return sum(row['price_cents'] * row['quantity'] for row in order)
 
 
 if __name__ == '__main__':
