@@ -9,5 +9,10 @@ def total(order):
                for row in order)
 
 
+def item_count(order):
+    """Return the total quantity of all items in an order."""
+    return sum(row['quantity'] for row in order)
+
+
 if __name__ == '__main__':
     print(total(json.loads(Path('data/orders.json').read_text())))

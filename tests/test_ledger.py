@@ -1,8 +1,17 @@
 import unittest
-from ledger import total
+from ledger import item_count, total
 
 
 class LedgerTests(unittest.TestCase):
+    def test_item_count_empty(self):
+        self.assertEqual(item_count([]), 0)
+
+    def test_item_count_sums_quantities(self):
+        self.assertEqual(item_count([
+            dict(price_cents=1000, quantity=2, discount_cents=0),
+            dict(price_cents=1000, quantity=3, discount_cents=0),
+        ]), 5)
+
     def test_empty(self):
         self.assertEqual(total([]), 0)
 
