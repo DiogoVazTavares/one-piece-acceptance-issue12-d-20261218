@@ -9,5 +9,9 @@ def total(order):
                for row in order)
 
 
+def subtotal(order):
+    return sum(row['price_cents'] for row in order)
+
+
 if __name__ == '__main__':
     print(total(json.loads(Path('data/orders.json').read_text())))
