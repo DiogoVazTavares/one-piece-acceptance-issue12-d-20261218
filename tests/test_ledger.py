@@ -11,3 +11,6 @@ class LedgerTests(unittest.TestCase):
 
     def test_quantity_without_discount(self):
         self.assertEqual(total([dict(price_cents=1000, quantity=3, discount_cents=0)]), 3000)
+
+    def test_quantity_three_discount_applies_per_unit(self):
+        self.assertEqual(total([dict(price_cents=1000, quantity=3, discount_cents=100)]), 2700)
