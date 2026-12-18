@@ -9,5 +9,12 @@ def total(order):
                for row in order)
 
 
+def average_unit_price(order):
+    units = sum(row['quantity'] for row in order)
+    if not units:
+        return 0
+    return sum(row['price_cents'] * row['quantity'] for row in order) // units
+
+
 if __name__ == '__main__':
     print(total(json.loads(Path('data/orders.json').read_text())))
