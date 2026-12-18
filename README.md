@@ -1,7 +1,7 @@
 # Disposable acceptance ledger
 
 Requires Git, Bash and Python 3.10+. No packages or secrets are needed locally.
-Run `scripts/check.sh` for the passing baseline; `python3 ledger.py` prints 2900.
+Run `scripts/check.sh` for the passing baseline; `python3 ledger.py` prints 2900 (integer cents).
 All orders are synthetic. Discounts should apply per unit: this order should
 cost 2700. The baseline intentionally misses the multiple-unit discount case.
 
